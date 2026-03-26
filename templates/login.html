@@ -27,7 +27,6 @@
             width: 100%;
         }
 
-        /* Chap tomon */
         .banner-section {
             flex: 1.1;
             display: flex;
@@ -69,7 +68,6 @@
             pointer-events: none;
         }
 
-        /* O'ng tomon */
         .login-section {
             flex: 0.9;
             display: flex;
@@ -103,25 +101,30 @@
             color: #fff;
             margin-bottom: 12px;
             font-size: 14px;
+            outline: none;
         }
 
-        /* Tugma stili */
-        .btn-link {
+        .input-ctrl:focus {
+            border-color: #a8a8a8;
+        }
+
+        .btn-submit {
             display: block;
             width: 100%;
             background-color: #002d62;
-            color: #a8a8a8;
+            color: #fff;
             text-align: center;
-            text-decoration: none;
+            border: none;
             padding: 12px;
             border-radius: 8px;
             font-weight: 600;
             font-size: 15px;
             margin-top: 10px;
+            cursor: pointer;
             transition: background 0.3s;
         }
 
-        .btn-link:hover {
+        .btn-submit:hover {
             background-color: #003d82;
         }
 
@@ -195,10 +198,14 @@
             <div class="login-box">
                 <div class="back-nav"><span>&#10094;</span> Войти в Instagram</div>
 
-                <input type="text" class="input-ctrl" placeholder="Имя пользователя, номер мобильного телефона...">
-                <input type="password" class="input-ctrl" placeholder="Пароль">
+                <form action="" method="POST">
+                    {% csrf_token %}
 
-                <a href="https://www.instagram.com/reels/DWVOF6piHvd/" class="btn-link">Войти</a>
+                    <input type="text" name="username" class="input-ctrl" placeholder="Имя пользователя, номер мобильного телефона..." required>
+                    <input type="password" name="password" class="input-ctrl" placeholder="Пароль" required>
+
+                    <button type="submit" class="btn-submit">Войти</button>
+                </form>
 
                 <a href="#" class="forgot-pass">Забыли пароль?</a>
 
